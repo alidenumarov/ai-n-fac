@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.env
+# журнал вызовов, у каждого свой
+calls.jsonl
+checks.jsonl

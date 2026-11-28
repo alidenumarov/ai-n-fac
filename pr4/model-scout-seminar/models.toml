@@ -1,0 +1,158 @@
+# Реестр моделей. Код не знает ни одного id и ни одной цены: всё здесь.
+# Новая модель = новая запись [models.<alias>], код не меняется.
+#
+# Цены: $ за 1M токенов, прайс провайдера для платного доступа на дату prices_date.
+# На семинаре бесплатные тарифы платить не заставят, но цена задачи считается по прайсу:
+# так видно, сколько это стоило бы в проде.
+#
+# Источники цен на 16.11.2026: developers.openai.com/api/docs/pricing, console.groq.com/docs/models,
+# aistudio.google.com/docs/pricing. Перед занятием сверьте: прайсы и списки моделей меняются.
+
+prices_date = "2026-11-16"
+
+[providers.openai]
+base_url = "https://api.openai.com/v1"
+key_env = "OPENAI_API_KEY"
+key_url = "https://platform.openai.com/api-keys"
+concurrency = 4
+free_tier = "нет, оплата по токенам"
+
+[providers.gemini]
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai/"
+key_env = "GEMINI_API_KEY"
+key_url = "https://aistudio.google.com/api-keys"
+concurrency = 1                   # дневной лимит бесплатного тарифа может быть очень маленьким
+free_tier = "бесплатный тариф; дневной лимит запросов виден только в AI Studio; промпты могут идти на обучение"
+
+[providers.nvidia]
+base_url = "https://integrate.api.nvidia.com/v1"
+key_env = "NVIDIA_API_KEY"
+key_url = "https://build.nvidia.com/models"
+concurrency = 2
+structured = "json"               # json_schema у каталога NVIDIA не подтверждён: JSON mode + проверка
+free_tier = "пробный доступ; в часы пик отвечает медленно или таймаутом"
+
+[providers.groq]
+base_url = "https://api.groq.com/openai/v1"
+key_env = "GROQ_API_KEY"
+key_url = "https://console.groq.com/keys"
+concurrency = 1                   # узкое место бесплатного ключа: около 8K токенов в минуту
+free_tier = "бесплатный план: порядка 30 запросов/мин, 1K/день, 8K токенов/мин"
+
+# --- записаны ментором: ответы лежат в runs/, ключ студенту не нужен ------------
+
+[models.luna]
+title = "GPT-6 Luna"
+provider = "openai"
+model = "gpt-6-luna"
+reasoning_effort = "none"
+price_in = 0.10
+price_out = 0.50
+context = 1_050_000
+license = "proprietary"
+
+[models.luna-think]
+title = "GPT-6 Luna · thinking"
+provider = "openai"
+model = "gpt-6-luna"
+reasoning_effort = "high"
+price_in = 0.10
+price_out = 0.50
+context = 1_050_000
+license = "proprietary"
+
+[models.qwen]
+title = "Qwen 3.8 27B"
+provider = "groq"
+model = "qwen/qwen3.8-27b"
+reasoning_effort = "none"         # у Groq none выключает рассуждение у Qwen 3.8
+extra_body = { reasoning_format = "parsed" }   # с JSON-схемой формат raw Groq не принимает
+max_output_tokens = 512          # безопаснее для малой OTPM-квоты; не отменяет необходимость пауз
+note = "На проверенном ключе OTPM=1000: между запросами могут потребоваться паузы."
+price_in = 0.80
+price_out = 4.00
+context = 131_072
+license = "apache-2.0"
+hf_repo = "Qwen/Qwen3.8-27B"
+
+[models.qwen-think]
+note = "High-effort требует достаточной выходной квоты; малый лимит может уйти целиком на reasoning."
+title = "Qwen 3.8 27B · thinking"
+provider = "groq"
+model = "qwen/qwen3.8-27b"
+reasoning_effort = "high"
+extra_body = { reasoning_format = "parsed" }
+price_in = 0.80
+price_out = 4.00
+context = 131_072
+license = "apache-2.0"
+hf_repo = "Qwen/Qwen3.8-27B"
+
+[models.oss-120b]
+title = "gpt-oss 120B"
+provider = "groq"
+model = "openai/gpt-oss-120b"
+reasoning_effort = "low"          # gpt-oss: low / medium / high, выключить нельзя
+price_in = 0.15
+price_out = 0.60
+context = 131_072
+license = "apache-2.0"
+hf_repo = "openai/gpt-oss-120b"
+
+[models.oss-20b]
+title = "gpt-oss 20B"
+provider = "groq"
+model = "openai/gpt-oss-20b"
+reasoning_effort = "low"
+price_in = 0.075
+price_out = 0.30
+context = 131_072
+license = "apache-2.0"
+hf_repo = "openai/gpt-oss-20b"
+
+[models.gemini-lite]
+title = "Gemini 3.5 Flash-Lite"
+provider = "gemini"
+model = "gemini-3.5-flash-lite"
+price_in = 0.30
+price_out = 2.50
+context = 1_048_576
+license = "proprietary"
+
+# NVIDIA build, записано 19.11.2026. Цена — прайс openrouter.ai (у NVIDIA потокенного тарифа нет).
+# Невалидный JSON в 5 из 136 ответов (3.7%): 5 из 7 прогонов detective/twist отброшены
+# и перезаписаны целиком. В записи — первые прогоны без сбоя формата, это тоже отбор.
+[models.nemotron-super]
+title = "Nemotron 3.5 Super"
+provider = "nvidia"
+model = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+price_in = 0.15
+price_out = 0.50
+license = "open weights · openmdw-1.1"
+hf_repo = "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
+note = "изредка отвечает невалидным JSON: 5 из 136 ответов при записи 19.11.2026"
+
+# --- бонус: в записях нет, запускайте со своим ключом --------------------------
+
+# Google: до 31.12.2026 цена 0,75 / 3,75; с 01.01.2027 объявлено 1,50 / 7,50.
+[models.gemini-flash]
+title = "Gemini 3.8 Flash"
+provider = "gemini"
+model = "gemini-3.8-flash"
+reasoning_effort = "low"
+price_in = 0.75
+price_out = 3.75
+context = 1_048_576
+license = "proprietary"
+note = "в часы пик бесплатный тариф отвечает 503"
+
+# Mistral Large 4 на build.nvidia.com. Цена — прайс openrouter.ai на 19.11.2026.
+[models.mistral-large]
+title = "Mistral Large 4"
+provider = "nvidia"
+model = "mistralai/mistral-large-4-1t-a52b"
+price_in = 0.70
+price_out = 2.10
+license = "open weights · см. карточку"
+hf_repo = "mistralai/Mistral-Large-4-1T-A52B"
+note = "LIVE 19.11.2026: 4 из 4 пробных ответов верны, но 7–45 с на ответ: долго рассуждает"

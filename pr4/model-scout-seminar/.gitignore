@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+# прогоны у каждого свои; записанные при сборке лежат в архиве как план Б
+runs/*.json
+# MuSR скачивается скриптом, в архив не кладём
+data/suites/musr.jsonl

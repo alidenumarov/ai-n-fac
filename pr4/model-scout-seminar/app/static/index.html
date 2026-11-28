@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Scout · свой лидерборд</title>
+<link rel="stylesheet" href="/assets/app.css">
+<script src="/assets/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/ui"><span class="brand-icon">m/s</span><span>MODEL SCOUT<small>СВОЙ ЛИДЕРБОРД · СЕМИНАР 04</small></span></a>
+  <div class="top-actions">
+    <span id="progress-pill" class="pill">функций написано: …</span>
+    <span id="live-pill" class="pill ghost">LIVE: проверяем ключи…</span>
+    <a href="/docs" target="_blank" rel="noopener">API ↗</a>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+  <p class="eyebrow">СООБЩЕНИЕ ОТ CEO</p>
+  <div class="ceo">
+    <div class="shot"><div><b>329</b><span>модель A</span></div><div><b>221</b><span>модель Б</span></div></div>
+    <p>«Видел скрин? A набрала 329, Б — 221. Берём A для нашего AI-детектива?»</p>
+  </div>
+  <nav id="nav" aria-label="Задачи семинара">
+    <button data-tab="bench"><span>01</span><b>Замер<small>что измерено? · как Artificial Analysis</small></b></button>
+    <button data-tab="twist"><span>02</span><b>Подвох<small>балл или память? · как Scale Labs</small></b></button>
+    <button data-tab="arena"><span>03</span><b>Арена<small>можно ли вас обмануть? · как arena.ai</small></b></button>
+    <button data-tab="verdict"><span>04</span><b>Вердикт<small>ответ CEO · 60 секунд</small></b></button>
+  </nav>
+  <p class="fine">Ответы моделей записаны заранее и настоящие: таблицы работают без ключа. Ключ нужен только для блоков с пометкой LIVE.</p>
+</aside>
+
+<main>
+<div id="alert" class="notice error" hidden></div>
+
+<!-- ============ 01 ЗАМЕР ============ -->
+<section id="bench" class="panel" hidden>
+  <div class="panel-head">
+    <span class="number">ЗАДАЧА 01 · 20 МИН</span>
+    <h2>Что на самом деле измерено?</h2>
+    <p>Восемь конфигураций решили 18 мини-детективов в духе MuSR. Соберите из их ответов таблицу, как на Artificial Analysis: точность, цена <b>задачи</b>, скорость. Код: <code>app/services/metrics.py</code>.</p>
+  </div>
+  <div id="bench-todo"></div>
+  <div class="card">
+    <div class="card-head"><h3>Лидерборд · набор detective</h3><span class="fine">клик по заголовку — сортировка</span></div>
+    <div class="scroll"><table class="board" id="bench-table"></table></div>
+  </div>
+  <div class="split">
+    <div class="card">
+      <div class="card-head"><h3>Качество и цена</h3><span class="fine">зелёные — граница лучших сочетаний</span></div>
+      <div id="bench-chart"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Что видно в таблице</h3></div>
+      <div id="bench-insights" class="insights"></div>
+    </div>
+  </div>
+  <details class="card live">
+    <summary><span class="tag live-tag">LIVE</span> Добавить свою модель на борд <span class="fine">· нужен свой ключ · 18 запросов</span></summary>
+    <div class="live-body">
+      <p class="fine">Модель с вашим ключом решит те же 18 детективов и встанет в таблицу рядом с записанными. Время зависит от тарифа и лимитов провайдера; эксперимент может занять больше времени, чем осталось на занятии.</p>
+      <div class="row"><select id="bench-model" aria-label="Модель"></select><button id="bench-run" class="primary">Запустить прогон</button></div>
+      <div id="bench-run-status" class="fine"></div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ 02 ПОДВОХ ============ -->
+<section id="twist" class="panel" hidden>
+  <div class="panel-head">
+    <span class="number">ЗАДАЧА 02 · 22 МИН</span>
+    <h2>Высокий балл: умение или память?</h2>
+    <p>Набор <b>classic</b> — 16 загадок, разобранных в интернете тысячи раз. Набор <b>twist</b> — те же загадки, но одно условие изменено, и ответ стал другим. Код: <code>app/services/twist.py</code>.</p>
+  </div>
+  <div id="twist-todo"></div>
+  <div class="card">
+    <div class="card-head"><h3>Классика против подвоха</h3><div id="twist-badges" class="badges"></div></div>
+    <div id="twist-bars"></div>
+  </div>
+  <div class="split">
+    <div class="card">
+      <div class="card-head"><h3>Найдите отличие</h3><select id="pair-select" aria-label="Пара загадок"></select></div>
+      <div id="pair-view" class="pair"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Совпадения с ловушкой</h3><span id="caught-count" class="fine"></span></div>
+      <div id="caught-list" class="caught"></div>
+    </div>
+  </div>
+  <div class="card live">
+    <div class="card-head"><h3>Ваш подвох · сохранение без ключа</h3><button id="case-example" class="quiet">Подставить пример</button></div>
+    <p class="fine">Возьмите известную загадку и измените одно условие так, чтобы ответ стал другим. «Ловушка» — ответ от известной версии. Цель: составить однозначный тест и самостоятельно обосновать ответ. Совпадение с ловушкой не доказывает запоминание обучающих данных.</p>
+    <form id="case-form" class="case-form">
+      <label>Условие с подвохом<textarea id="case-question" rows="4" required minlength="10" placeholder="Известная загадка, в которой изменено одно условие…"></textarea></label>
+      <label>Варианты ответа, по одному в строке (2–5)<textarea id="case-choices" rows="3" required placeholder="вариант 1&#10;вариант 2&#10;вариант 3"></textarea></label>
+      <div class="row">
+        <label>Правильный ответ<select id="case-answer" required></select></label>
+        <label>Ловушка (ответ исходной версии)<select id="case-trap" required></select></label>
+      </div>
+      <label>Ваше решение и самопроверка<textarea id="case-explanation" rows="3" required placeholder="Что изменилось? Почему верен только один вариант? Почему ловушка теперь неверна?"></textarea></label>
+      <div><span class="label">LIVE · необязательно · до 6 моделей</span><div id="case-models" class="checks"></div></div>
+      <div class="row"><button type="button" class="primary" id="case-save">Сохранить без вызова моделей</button><button type="submit" class="secondary" id="case-run">LIVE · Проверить на моделях</button><span id="case-status" class="fine" role="status"></span></div>
+    </form>
+    <div id="case-result"></div>
+  </div>
+</section>
+
+<!-- ============ 03 АРЕНА ============ -->
+<section id="arena" class="panel" hidden>
+  <div class="panel-head">
+    <span class="number">ЗАДАЧА 03 · 18 МИН</span>
+    <h2>Можно ли вас обмануть?</h2>
+    <p>На Arena люди вслепую выбирают ответ, который им нравится больше, а рейтинг Эло превращает голоса в таблицу. Сыграйте 6 баттлов и проверьте себя: выбираете ли вы правильный ответ — или уверенный и длинный? Рейтинг здесь учебный, не точная методология arena.ai. Код: <code>app/services/elo.py</code>.</p>
+  </div>
+  <div id="arena-todo"></div>
+  <div id="arena-mirror" class="mirror"></div>
+  <div class="card battle">
+    <div class="card-head"><h3>Слепой баттл</h3><div class="row"><span id="arena-stats" class="fine"></span><button id="arena-reset" class="quiet">Сбросить голоса</button></div></div>
+    <div id="battle"></div>
+  </div>
+  <div class="split">
+    <div class="card">
+      <div class="card-head"><h3>Судья — вы</h3><span id="elo-votes-note" class="fine"></span></div>
+      <div id="elo-votes"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Судья — правильный ответ</h3><span id="elo-truth-note" class="fine"></span></div>
+      <div id="elo-truth"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 ВЕРДИКТ ============ -->
+<section id="verdict" class="panel" hidden>
+  <div class="panel-head">
+    <span class="number">ФИНАЛ · 10 МИН</span>
+    <h2>Три лидерборда, одни и те же модели</h2>
+    <p>Каждая колонка — отдельный способ назвать «лучшую» модель. Выберите одну под продукт и ответьте CEO.</p>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Кто первый — зависит от линейки</h3><span id="winners-note" class="fine"></span></div>
+    <div class="scroll"><table class="board" id="verdict-table"></table></div>
+  </div>
+  <div class="split">
+    <div class="card">
+      <div class="card-head"><h3>Требования продукта</h3></div>
+      <div class="limits">
+        <label>Точность на детективах, не ниже <output id="lim-acc-out"></output><input id="lim-acc" type="range" min="50" max="100" step="1" value="85"></label>
+        <label>p95 ответа, не дольше <output id="lim-p95-out"></output><input id="lim-p95" type="range" min="1" max="30" step="0.5" value="10"></label>
+        <label>Запросов в день <output id="lim-rpd-out"></output><input id="lim-rpd" type="range" min="2" max="7" step="0.25" value="4"></label>
+      </div>
+      <div id="verdict-pick"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Ответ CEO</h3><button id="answer-copy" class="quiet">Скопировать</button></div>
+      <textarea id="answer" rows="11" aria-label="Ответ CEO"></textarea>
+      <p class="fine">Текст сохраняется в браузере. Каждый сдаёт свой ответ; устное выступление до 60 секунд — по желанию.</p>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+</body>
+</html>

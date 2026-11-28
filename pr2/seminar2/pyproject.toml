@@ -1,0 +1,29 @@
+[project]
+name = "seminar-02"
+version = "1.0.0"
+description = "Семинар 2: токены, эмбеддинги, внимание и генерация на модели Qwen3-0.6B"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "torch>=2.6,<3",
+    "transformers>=5,<6",
+    "tiktoken>=0.9,<1",
+    "pandas>=2.2,<4",
+    "matplotlib>=3.11.2",
+    "seaborn>=0.13.2",
+]
+
+[dependency-groups]
+# Ставится вместе с `uv sync`: нужен, чтобы открыть ноутбук в JupyterLab или VS Code.
+dev = ["jupyterlab>=4,<5", "ipykernel>=6,<8", "ipywidgets>=8,<9"]
+
+[tool.uv]
+package = false
+
+# На Linux torch с PyPI тянет CUDA на несколько гигабайт. Модели хватает процессора.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

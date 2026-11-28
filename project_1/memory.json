@@ -1,0 +1,149 @@
+{
+ "model": "qwen3.5:4b",
+ "tolerance_minutes": 5,
+ "films_wrong": 8,
+ "years_wrong": 5,
+ "minutes_wrong": 7,
+ "results": [
+  {
+   "id": "f-001",
+   "title": "Интерстеллар",
+   "catalog": {
+    "year": 2014,
+    "minutes": 169
+   },
+   "model": {
+    "year": 2014,
+    "minutes": 169
+   },
+   "year_wrong": false,
+   "minutes_wrong": false
+  },
+  {
+   "id": "f-010",
+   "title": "Крёстный отец",
+   "catalog": {
+    "year": 1972,
+    "minutes": 175
+   },
+   "model": {
+    "year": 1972,
+    "minutes": 175
+   },
+   "year_wrong": false,
+   "minutes_wrong": false
+  },
+  {
+   "id": "f-020",
+   "title": "Сияние",
+   "catalog": {
+    "year": 1980,
+    "minutes": 144
+   },
+   "model": {
+    "year": 1980,
+    "minutes": 113
+   },
+   "year_wrong": false,
+   "minutes_wrong": true
+  },
+  {
+   "id": "f-024",
+   "title": "Москва слезам не верит",
+   "catalog": {
+    "year": 1980,
+    "minutes": 140
+   },
+   "model": {
+    "year": 1980,
+    "minutes": 157
+   },
+   "year_wrong": false,
+   "minutes_wrong": true
+  },
+  {
+   "id": "f-027",
+   "title": "Хороший, плохой, злой",
+   "catalog": {
+    "year": 1966,
+    "minutes": 174
+   },
+   "model": {
+    "year": 1966,
+    "minutes": 158
+   },
+   "year_wrong": false,
+   "minutes_wrong": true
+  },
+  {
+   "id": "kz-01",
+   "title": "Рэкетир",
+   "catalog": {
+    "year": 2007,
+    "minutes": 80
+   },
+   "model": {
+    "year": 2009,
+    "minutes": 96
+   },
+   "year_wrong": true,
+   "minutes_wrong": true
+  },
+  {
+   "id": "kz-02",
+   "title": "Шал",
+   "catalog": {
+    "year": 2012,
+    "minutes": 102
+   },
+   "model": {
+    "year": 2017,
+    "minutes": 95
+   },
+   "year_wrong": true,
+   "minutes_wrong": true
+  },
+  {
+   "id": "kz-04",
+   "title": "Бизнес по-казахски",
+   "catalog": {
+    "year": 2016,
+    "minutes": 90
+   },
+   "model": {
+    "year": 2019,
+    "minutes": 123
+   },
+   "year_wrong": true,
+   "minutes_wrong": true
+  },
+  {
+   "id": "kz-07",
+   "title": "Тюльпан",
+   "catalog": {
+    "year": 2008,
+    "minutes": 100
+   },
+   "model": {
+    "year": 2017,
+    "minutes": 105
+   },
+   "year_wrong": true,
+   "minutes_wrong": false
+  },
+  {
+   "id": "kz-09",
+   "title": "Ласковое безразличие мира",
+   "catalog": {
+    "year": 2018,
+    "minutes": 99
+   },
+   "model": {
+    "year": 2014,
+    "minutes": 75
+   },
+   "year_wrong": true,
+   "minutes_wrong": true
+  }
+ ]
+}
